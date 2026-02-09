@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Ecomart Browser Extension",
+  "version": "1.0",
+  "description": "Shows sustainability insights for products, cart, and orders",
+  "permissions": [
+    "storage",
+    "declarativeContent",
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "web_accessible_resources": [{
+    "resources": [
+      "sustainabilityDashboard.js",
+      "styles/*.css"
+    ],
+    "matches": ["<all_urls>"],
+    "use_dynamic_url": true
+  }],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' https://cdn.jsdelivr.net http://localhost:* http://127.0.0.1:*; object-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src https://*.googleapis.com https://generativelanguage.googleapis.com https://*.googleapis.com/* https://generativelanguage.googleapis.com/*; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' https: data:"
+  },
+  "host_permissions": [
+    "*://*/*"
+  ]
+}
